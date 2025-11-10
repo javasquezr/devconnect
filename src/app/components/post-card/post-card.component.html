@@ -1,0 +1,74 @@
+<mat-card class="post-card fade-in">
+  <mat-card-header>
+    <img mat-card-avatar [src]="post.user.photoURL || 'https://via.placeholder.com/40'" [alt]="post.user.displayName">
+    <mat-card-title>{{ post.user.displayName }}</mat-card-title>
+    <mat-card-subtitle>{{ formatDate(post.createdAt) }}</mat-card-subtitle>
+    <span class="spacer"></span>
+    <button
+      *ngIf="isAuthor()"
+      mat-icon-button
+      color="warn"
+      (click)="delete.emit(post.id)"
+      matTooltip="Eliminar post">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="post-content">{{ post.content }}</p>
+    <img *ngIf="post.imageUrl" [src]="post.imageUrl" [alt]="post.content" class="post-image">
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button
+      mat-button
+      [color]="isLiked() ? 'warn' : ''"
+      (click)="onLike()">
+      <mat-icon>{{ isLiked() ? 'favorite' : 'favorite_border' }}</mat-icon>
+      {{ post.likes.length }}
+    </button>
+    <button mat-button (click)="toggleComments()">
+      <mat-icon>comment</mat-icon>
+      {{ post.comments.length }}
+    </button>
+  </mat-card-actions>
+
+  <mat-card-content *ngIf="showComments" class="comments-section">
+    <div class="comment-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Escribe un comentario...</mat-label>
+        <textarea
+          matInput
+          [(ngModel)]="commentContent"
+          rows="2"
+          (keyup.enter)="addComment()">
+        </textarea>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="addComment()">
+        Comentar
+      </button>
+    </div>
+
+    <div class="comments-list">
+      <div *ngFor="let comment of post.comments" class="comment-item">
+        <img [src]="comment.user.photoURL || 'https://via.placeholder.com/30'" [alt]="comment.user.displayName" class="comment-avatar">
+        <div class="comment-content">
+          <div class="comment-header">
+            <strong>{{ comment.user.displayName }}</strong>
+            <span class="comment-date">{{ formatDate(comment.createdAt) }}</span>
+            <button
+              *ngIf="isCommentAuthor(comment.userId)"
+              mat-icon-button
+              color="warn"
+              (click)="deleteComment(comment.id)"
+              class="delete-comment-button">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          <p>{{ comment.content }}</p>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
+

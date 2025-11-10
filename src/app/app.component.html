@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" *ngIf="currentUser$ | async as user">
+  <mat-icon>code</mat-icon>
+  <span routerLink="/" style="cursor: pointer;">DevConnect</span>
+  <span class="spacer"></span>
+  
+  <button mat-button routerLink="/" routerLinkActive="active">
+    <mat-icon>home</mat-icon>
+    Feed
+  </button>
+
+  <button mat-button [matMenuTriggerFor]="userMenu">
+    <img [src]="user.photoURL || 'https://via.placeholder.com/30'" [alt]="user.displayName" class="user-avatar">
+    {{ user.displayName }}
+  </button>
+  <mat-menu #userMenu="matMenu">
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Cerrar Sesión
+    </button>
+  </mat-menu>
+</mat-toolbar>
+
+<div class="app-content">
+  <router-outlet></router-outlet>
+</div>
+

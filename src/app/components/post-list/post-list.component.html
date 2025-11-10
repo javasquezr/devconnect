@@ -1,0 +1,18 @@
+<div class="post-list-container">
+  <app-post-form></app-post-form>
+
+  <div class="posts">
+    <app-post-card
+      *ngFor="let post of posts$ | async"
+      [post]="post"
+      (like)="toggleLike($event)"
+      (delete)="deletePost($event)">
+    </app-post-card>
+
+    <div *ngIf="(posts$ | async)?.length === 0" class="empty-state">
+      <mat-icon>post_add</mat-icon>
+      <p>No hay posts todavía. ¡Sé el primero en publicar!</p>
+    </div>
+  </div>
+</div>
+
